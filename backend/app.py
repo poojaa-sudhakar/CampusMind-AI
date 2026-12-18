@@ -279,6 +279,13 @@ def delete_student(student_id):
         connection.close()
 
 
+# Initialize the SQLite table when the module is imported by Gunicorn (production)
+# as well as when this file is run directly during local development.
+create_database()
+
 if __name__ == "__main__":
-    create_database()
-    app.run(debug=True, port=5000)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False,
+    )
